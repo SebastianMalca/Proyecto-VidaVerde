@@ -1,0 +1,17 @@
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporales
+*.tmp
+*.log
+~$*.xlsx
+
+# Flutter / Dart (respaldo por si se ejecuta desde la raíz)
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins-dependencies
+mobile_app/build/

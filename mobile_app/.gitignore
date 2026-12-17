@@ -1,0 +1,29 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Android / iOS generados por Flutter CLI
+android/.gradle/
+android/local.properties
+android/app/google-services.json
+ios/Podfile.lock
+ios/Pods/
+ios/Runner/GoogleService-Info.plist
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Firebase (no subir credenciales)
+firebase_options.dart
+**/firebase_options.dart
+
+# Editores
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store

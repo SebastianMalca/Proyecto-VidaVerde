@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # withOpacity/activeColor funcionan en Flutter 3.16+; se mantienen para
+    # conservar compatibilidad y se migrarán al actualizar a una versión mayor.
+    deprecated_member_use: ignore
+
+linter:
+  rules:
+    avoid_print: true

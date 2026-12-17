@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "vidaverde": {
+      ".read": true,
+      ".write": "auth != null",
+      "device": {
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "online": {
+          ".validate": "newData.isBoolean()"
+        },
+        "lastSeen": {
+          ".validate": "newData.isNumber()"
+        }
+      },
+      "sensors": {
+        "$sensorId": {
+          "value": {
+            ".validate": "newData.isNumber()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "online": {
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    }
+  }
+}

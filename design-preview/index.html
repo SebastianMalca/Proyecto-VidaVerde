@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f6f0" />
+  <title>VidaVerde · Vista previa móvil</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="statusbar" aria-hidden="true">
+      <span id="clock">9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="3"/><path d="M22 11v2"/><rect x="4.5" y="9.5" width="10" height="5" rx="1.5" fill="currentColor" stroke="none"/></svg>
+      </div>
+    </div>
+
+    <div class="app" id="app">
+      <!-- ============================ INICIO ============================ -->
+      <section class="view is-active" data-view="home">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" id="brandIcon"></span>
+            <div>
+              <h1>VidaVerde</h1>
+              <p>Invernadero 01 · Acuaponía</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="bellBtn" aria-label="Alertas">
+              <span id="bellIcon"></span>
+              <i class="notif-badge" id="notifBadge">1</i>
+            </button>
+            <button class="avatar" aria-label="Perfil">VG</button>
+          </div>
+        </header>
+
+        <section class="hero" aria-label="Calidad del agua">
+          <div class="hero-glow"></div>
+          <div class="hero-top">
+            <div>
+              <p class="hero-kicker">Calidad del agua</p>
+              <div class="hero-score"><strong id="heroScore">96</strong><span>/100</span></div>
+              <div class="hero-status" id="heroStatus"><i class="pulse-dot"></i><span>Sistema estable</span></div>
+            </div>
+            <div class="hero-ring" id="heroRing" style="--p:96">
+              <div class="hero-ring-inner">
+                <span id="ringIcon"></span>
+                <small>EN LÍNEA</small>
+              </div>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span><span class="meta-ic" id="wifiIcon"></span><b>4</b> sensores activos</span>
+            <i class="meta-sep"></i>
+            <span><span class="meta-ic" id="refreshIcon"></span>hace <span id="heroUpdated">6</span> s</span>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <div>
+            <h2>Sensores en vivo</h2>
+            <p>Lecturas actualizadas cada 5 segundos</p>
+          </div>
+          <button class="text-btn" data-go="sensors">Ver todos <span id="chevSmall"></span></button>
+        </div>
+
+        <div class="sensor-grid" id="homeSensors"></div>
+
+        <section class="care-card" id="careCard">
+          <span class="care-icon" id="careIcon"></span>
+          <div class="care-copy">
+            <p class="care-label">Recomendación de cuidado</p>
+            <h3 id="careTitle">Retira la tapa azul del pH</h3>
+            <p id="careText">Antes de sumergir el PH-4502C, quita la protección transparente de la sonda y enjuágala con agua limpia.</p>
+          </div>
+          <span class="round-arrow" id="careArrow"></span>
+        </section>
+
+        <section class="calm-card">
+          <span class="calm-icon" id="calmIcon"></span>
+          <div>
+            <strong>Sin alertas activas</strong>
+            <p>Última revisión del sistema: hoy, 09:32</p>
+          </div>
+          <span class="calm-status">Todo bien</span>
+        </section>
+      </section>
+
+      <!-- ============================ SENSORES ============================ -->
+      <section class="view" data-view="sensors">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Sensores</p>
+            <h2>Todo lo que mide</h2>
+            <p class="page-sub">4 dispositivos · 5 lecturas en tiempo real</p>
+          </div>
+          <button class="icon-btn" id="refreshSensors" aria-label="Actualizar">
+            <span id="refreshSensorsIcon"></span>
+          </button>
+        </header>
+
+        <div class="filter-chips" id="filterChips">
+          <button class="chip is-active" data-filter="all">Todos</button>
+          <button class="chip" data-filter="water">Agua</button>
+          <button class="chip" data-filter="air">Aire</button>
+          <button class="chip" data-filter="level">Nivel</button>
+        </div>
+
+        <div class="sensor-list" id="sensorList"></div>
+
+        <section class="mini-tip">
+          <span class="mini-tip-icon" id="tipIcon"></span>
+          <div>
+            <strong>Un sensor, una función</strong>
+            <p>El DHT11 no es sumergible. El TDS, el pH y el ultrasónico sí van en contacto con el agua, pero solo la sonda.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================ HISTORIAL ============================ -->
+      <section class="view" data-view="history">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Historial</p>
+            <h2>Tu sistema en el tiempo</h2>
+            <p class="page-sub">Tendencias y eventos de las últimas semanas</p>
+          </div>
+        </header>
+
+        <div class="segmented" id="periodToggle">
+          <button data-period="24h">24 h</button>
+          <button data-period="7d" class="is-active">7 días</button>
+          <button data-period="30d">30 días</button>
+        </div>
+
+        <div class="metric-chips" id="historyKinds"></div>
+
+        <section class="chart-card">
+          <div class="chart-head">
+            <div>
+              <p class="chart-label" id="chartDevice">PH-4502C</p>
+              <h3 id="chartTitle">pH del agua</h3>
+            </div>
+            <span class="status-pill s-ok" id="chartStatus">Óptimo</span>
+          </div>
+          <div class="chart-wrap" id="historyChart"></div>
+          <div class="chart-stats" id="historyStats"></div>
+        </section>
+
+        <div class="section-head section-head--tight">
+          <div><h2>Eventos recientes</h2></div>
+          <button class="text-btn" data-go="alerts">Ver todo</button>
+        </div>
+        <div class="timeline" id="historyEvents"></div>
+      </section>
+
+      <!-- ============================ AJUSTES ============================ -->
+      <section class="view" data-view="settings">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Ajustes</p>
+            <h2>Tu sistema</h2>
+            <p class="page-sub">Conexión, notificaciones y dispositivos</p>
+          </div>
+        </header>
+
+        <section class="device-card">
+          <div class="device-top">
+            <span class="device-icon" id="deviceIcon"></span>
+            <div>
+              <p class="device-label">Dispositivo principal</p>
+              <h3>VidaVerde Hub</h3>
+              <p class="device-sub">ESP32 · Invernadero 01</p>
+            </div>
+            <span class="status-pill s-ok"><i class="dot"></i> En línea</span>
+          </div>
+          <div class="device-metrics">
+            <div><span>Señal</span><strong>Excelente</strong></div>
+            <div><span>Batería</span><strong>82 %</strong></div>
+            <div><span>Última sinc.</span><strong>hace 6 s</strong></div>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <p class="group-title">Backend</p>
+          <div class="settings-card">
+            <div class="setting-row">
+              <span class="setting-icon green" id="fbIcon"></span>
+              <div class="setting-copy">
+                <strong>Firebase Realtime Database</strong>
+                <p>vidaverde-app · us-central1</p>
+              </div>
+              <span class="status-pill s-ok">Conectado</span>
+            </div>
+            <div class="setting-row">
+              <span class="setting-icon teal" id="syncIcon"></span>
+              <div class="setting-copy">
+                <strong>Sincronización automática</strong>
+                <p>Los datos se envían cada 5 segundos</p>
+              </div>
+              <button class="switch is-on" data-switch aria-label="Sincronización automática"><i></i></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <p class="group-title">Notificaciones</p>
+          <div class="settings-card">
+            <div class="setting-row">
+              <span class="setting-icon amber" id="alertIcon"></span>
+              <div class="setting-copy">
+                <strong>Alertas de sensores</strong>
+                <p>Valores fuera del rango ideal</p>
+              </div>
+              <button class="switch is-on" data-switch aria-label="Alertas de sensores"><i></i></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-icon blue" id="levelIcon"></span>
+              <div class="setting-copy">
+                <strong>Riesgo de rebalse</strong>
+                <p>Aviso cuando el agua sube demasiado</p>
+              </div>
+              <button class="switch is-on" data-switch aria-label="Riesgo de rebalse"><i></i></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-icon coral" id="summaryIcon"></span>
+              <div class="setting-copy">
+                <strong>Resumen diario</strong>
+                <p>Cada mañana a las 08:00</p>
+              </div>
+              <button class="switch" data-switch aria-label="Resumen diario"><i></i></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-group">
+          <p class="group-title">Rangos ideales configurados</p>
+          <div class="settings-card">
+            <div class="range-row"><span>pH</span><strong>6.5 – 7.5</strong></div>
+            <div class="range-row"><span>Temperatura</span><strong>22 – 28 °C</strong></div>
+            <div class="range-row"><span>Humedad</span><strong>50 – 70 %</strong></div>
+            <div class="range-row"><span>Sólidos disueltos</span><strong>300 – 600 ppm</strong></div>
+            <div class="range-row"><span>Nivel del agua</span><strong>10 – 30 cm</strong></div>
+          </div>
+        </section>
+
+        <p class="version">VidaVerde · versión 1.0.0 · Hecho para el Proyecto VidaVerde</p>
+      </section>
+
+      <!-- ============================ DETALLE ============================ -->
+      <section class="layer" id="detailLayer" aria-hidden="true">
+        <div class="layer-head">
+          <button class="icon-btn" id="detailBack" aria-label="Volver"><span id="backIcon"></span></button>
+          <div class="layer-title">
+            <p id="detailDevice">PH-4502C</p>
+            <h2 id="detailName">pH del agua</h2>
+          </div>
+          <button class="icon-btn" id="detailInfo" aria-label="Información"><span id="infoIcon"></span></button>
+        </div>
+        <div id="detailBody"></div>
+      </section>
+
+      <!-- ============================ ALERTAS ============================ -->
+      <section class="layer layer-alerts" id="alertsLayer" aria-hidden="true">
+        <div class="layer-head">
+          <button class="icon-btn" id="alertsBack" aria-label="Volver"><span id="backIcon2"></span></button>
+          <div class="layer-title">
+            <p>Notificaciones</p>
+            <h2>Centro de alertas</h2>
+          </div>
+          <button class="text-btn" id="markRead">Leídas</button>
+        </div>
+        <div class="alerts-body" id="alertsBody"></div>
+      </section>
+
+      <!-- ============================ NAV ============================ -->
+      <nav class="tabbar" id="tabbar">
+        <button class="tab is-active" data-go="home">
+          <span class="tab-icon" id="navHome"></span><span>Inicio</span>
+        </button>
+        <button class="tab" data-go="sensors">
+          <span class="tab-icon" id="navSensors"></span><span>Sensores</span>
+        </button>
+        <button class="tab" data-go="history">
+          <span class="tab-icon" id="navHistory"></span><span>Historial</span>
+        </button>
+        <button class="tab" data-go="settings">
+          <span class="tab-icon" id="navSettings"></span><span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

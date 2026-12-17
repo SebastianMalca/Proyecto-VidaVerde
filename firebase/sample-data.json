@@ -1,0 +1,36 @@
+{
+  "vidaverde": {
+    "device": {
+      "name": "VidaVerde Hub",
+      "online": true,
+      "lastSeen": 1765600000000
+    },
+    "sensors": {
+      "ph": {
+        "value": 7.12,
+        "updatedAt": 1765600000000,
+        "online": true
+      },
+      "temperature": {
+        "value": 24.6,
+        "updatedAt": 1765600000000,
+        "online": true
+      },
+      "humidity": {
+        "value": 63,
+        "updatedAt": 1765600000000,
+        "online": true
+      },
+      "tds": {
+        "value": 486,
+        "updatedAt": 1765600000000,
+        "online": true
+      },
+      "waterDistance": {
+        "value": 18.4,
+        "updatedAt": 1765600000000,
+        "online": true
+      }
+    }
+  }
+}
